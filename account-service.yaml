@@ -4,3 +4,15 @@ server:
 spring:
   mongodb:
     uri: mongodb://localhost:27017/account_db
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
+
+services:
+  customer:
+    url: http://localhost:8081
+
+account:
+  savings-monthly-movement-limit: 5
+  checking-maintenance-fee: 15.0.0
