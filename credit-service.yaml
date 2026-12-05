@@ -4,3 +4,11 @@ server:
 spring:
   mongodb:
     uri: mongodb://localhost:27017/credit_db
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
+  http:
+    serviceclient:
+      customer:
+        base-url: http://localhost:8081
