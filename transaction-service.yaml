@@ -4,3 +4,13 @@ server:
 spring:
   mongodb:
     uri: mongodb://localhost:27017/transaction_db
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
+  http:
+    serviceclient:
+      account:
+        base-url: http://localhost:8082
+      credit:
+        base-url: http://localhost:8083
