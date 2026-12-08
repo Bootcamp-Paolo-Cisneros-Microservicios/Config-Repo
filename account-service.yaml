@@ -8,10 +8,6 @@ spring:
     mongodb:
       representation:
         big-decimal: decimal128
-  http:
-    serviceclient:
-      customer:
-        base-url: http://localhost:8081
 
 account:
   savings-monthly-movement-limit: 5
