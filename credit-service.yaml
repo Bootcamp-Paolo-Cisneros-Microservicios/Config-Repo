@@ -20,7 +20,7 @@ resilience4j:
         permitted-number-of-calls-in-half-open-state: 3
         ignore-exceptions:
           - org.springframework.web.reactive.function.client.WebClientResponseException$BadRequest
-          - org.springframework.web.reactive.function.client.WebClientResponseExceptionNotFound
+          - org.springframework.web.reactive.function.client.WebClientResponseException$NotFound
   timelimiter:
     instances:
       customer-service:
