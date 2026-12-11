@@ -12,6 +12,11 @@ spring:
 account:
   savings-monthly-movement-limit: 5
   checking-maintenance-fee: 15.00
+  vip-minimun-daily-average: 500.00
+  minimum-opening-amount:
+    SAVINGS: 0
+    CHECKING: 0
+    FIXED_TERM: 1000.00
 
 resilience4j:
   circuitbreaker:
@@ -25,7 +30,18 @@ resilience4j:
         ignore-exceptions:
           - org.springframework.web.reactive.function.client.WebClientResponseException$BadRequest
           - org.springframework.web.reactive.function.client.WebClientResponseException$NotFound
+      credit-service:
+        sliding-window-size: 10
+        minimun-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        ignore-exceptions:
+          - org.springframework.web.reactive.function.client.WebClientResponseException$BadRequest
+          - org.springframework.web.reactive.function.client.WebClientResponseException$NotFound
   timelimiter:
     instances:
       customer-service:
+        timeout-duration: 2s
+      credit-service:
         timeout-duration: 2s
