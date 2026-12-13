@@ -17,6 +17,14 @@ account:
     SAVINGS: 0
     CHECKING: 0
     FIXED_TERM: 1000.00
+  free-transaction-limit:
+    SAVINGS: 3
+    CHECKING: 10
+    FIXED_TERM: 1
+  transaction-fee:
+    SAVINGS: 2.00
+    CHECKING: 1.50
+    FIXED_TERM: 0
 
 resilience4j:
   circuitbreaker:
