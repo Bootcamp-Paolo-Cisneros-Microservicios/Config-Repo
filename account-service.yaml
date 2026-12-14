@@ -13,7 +13,7 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
       properties:
-        spring.json.type.mapping: accountCreated:com.nttdata.bootcamp.account.event.AccountCreatedEvent
+        spring.json.type.mapping: accountCreated:com.bootcamp.account_service.event.AccountCreatedEvent
 
 account:
   savings-monthly-movement-limit: 5
