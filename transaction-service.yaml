@@ -14,16 +14,16 @@ resilience4j:
     instances:
       account-service:
         sliding-window-size: 10
-        minimun-number-of-calls: 5
+        minimum-number-of-calls: 5
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
         ignore-exceptions:
           - org.springframework.web.reactive.function.client.WebClientResponseException$BadRequest
-          - org.springframework.web.reactive.function.client.WebClientResponseExceptionNotFound
+          - org.springframework.web.reactive.function.client.WebClientResponseException$NotFound
       credit-service:
         sliding-window-size: 10
-        minimun-number-of-calls: 5
+        minimum-number-of-calls: 5
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
@@ -32,6 +32,8 @@ resilience4j:
           - org.springframework.web.reactive.function.client.WebClientResponseException$NotFound
   timelimiter:
     instances:
-      customer-service:
+      account-service:
+        timeout-duration: 2s
+      credit-service:
         timeout-duration: 2s
 

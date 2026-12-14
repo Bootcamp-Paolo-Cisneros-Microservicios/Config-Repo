@@ -1,0 +1,33 @@
+server:
+  port: 8087
+
+spring:
+  mongodb:
+    uri: mongodb://localhost:27017/yanki_db
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 500ms
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: accountMovementRequested:com.bootcamp.yanki_service.event.dto.AccountMovementRequestedEvent
+    consumer:
+      group-id: yanki-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.type.mapping: debitCardCreated:com.bootcamp.yanki_service.event.dto.DebitCardCreatedEvent,accountMovementResult:com.bootcamp.yanki_service.event.dto.AccountMovementResultEvent
+        spring.json.trusted.packages: com.bootcamp.yanki_service.event.dto
+
+yanki:
+  cache:
+    wallet-ttl: 10m

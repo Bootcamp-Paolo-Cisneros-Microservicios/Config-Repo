@@ -1,0 +1,25 @@
+server:
+  port: 8086
+
+spring:
+  mongodb:
+    uri: mongodb://localhost:27017/debit_card_db
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: debitCardCreated:com.bootcamp.debit_card_service.event.dto.DebitCardCreatedEvent,accountMovementRequested:com.bootcamp.debit_card_service.event.dto.AccountMovementRequestedEvent
+    consumer:
+      group-id: debit-card-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.type.mapping: accountCreated:com.bootcamp.debit_card_service.event.dto.AccountCreatedEvent,accountBalanceUpdated:com.bootcamp.debit_card_service.event.dto.AccountBalanceUpdatedEvent,creditUpdated:com.bootcamp.debit_card_service.event.dto.CreditUpdatedEvent,accountMovementResult:com.bootcamp.debit_card_service.event.dto.AccountMovementResultEvent
+        spring.json.trusted.packages: com.bootcamp.debit_card_service.event.dto

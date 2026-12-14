@@ -13,12 +13,21 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
       properties:
-        spring.json.type.mapping: accountCreated:com.bootcamp.account_service.event.AccountCreatedEvent
+        spring.json.type.mapping: accountCreated:com.bootcamp.account_service.event.dto.AccountCreatedEvent,accountBalanceUpdated:com.bootcamp.account_service.event.dto.AccountBalanceUpdatedEvent,accountMovementResult:com.bootcamp.account_service.event.dto.AccountMovementResultEvent
+    consumer:
+      group-id: account-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.type.mapping: creditUpdated:com.bootcamp.account_service.event.dto.CreditUpdatedEvent,accountMovementRequested:com.bootcamp.account_service.event.dto.AccountMovementRequestedEvent
+        spring.json.trusted.packages: com.bootcamp.account_service.event.dto
 
 account:
   savings-monthly-movement-limit: 5
   checking-maintenance-fee: 15.00
-  vip-minimun-daily-average: 500.00
+  vip-minimum-daily-average: 500.00
   minimum-opening-amount:
     SAVINGS: 0
     CHECKING: 0
@@ -37,7 +46,7 @@ resilience4j:
     instances:
       customer-service:
         sliding-window-size: 10
-        minimun-number-of-calls: 5
+        minimum-number-of-calls: 5
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
@@ -46,7 +55,7 @@ resilience4j:
           - org.springframework.web.reactive.function.client.WebClientResponseException$NotFound
       credit-service:
         sliding-window-size: 10
-        minimun-number-of-calls: 5
+        minimum-number-of-calls: 5
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3

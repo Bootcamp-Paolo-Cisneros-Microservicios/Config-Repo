@@ -8,13 +8,22 @@ spring:
     mongodb:
       representation:
         big-decimal: decimal128
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: creditUpdated:com.bootcamp.credit_service.event.dto.CreditUpdatedEvent
+
+credit:
+  payment-term-days: 30
 
 resilience4j:
   circuitbreaker:
     instances:
       customer-service:
         sliding-window-size: 10
-        minimun-number-of-calls: 5
+        minimum-number-of-calls: 5
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
