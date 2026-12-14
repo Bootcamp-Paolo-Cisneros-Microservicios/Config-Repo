@@ -8,6 +8,12 @@ spring:
     mongodb:
       representation:
         big-decimal: decimal128
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: accountCreated:com.nttdata.bootcamp.account.event.AccountCreatedEvent
 
 account:
   savings-monthly-movement-limit: 5

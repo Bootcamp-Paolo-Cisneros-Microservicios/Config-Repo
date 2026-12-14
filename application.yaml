@@ -6,6 +6,8 @@ eureka:
 spring:
   jackson:
     default-property-inclusion: non_null
+  kafka:
+    bootstrap-server: localhost:9092
 
 logging:
   level:
